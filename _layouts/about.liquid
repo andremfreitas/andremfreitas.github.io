@@ -1,18 +1,28 @@
 ---
 layout: default
 ---
-<div class="post">
-  <header class="post-header">
-    <h1 class="post-title">
-      {% if site.title == 'blank' %}
-        <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
-        {{ site.last_name }}
-      {% else %}
-        {{ site.title }}
+<div class="post about">
+  <header class="post-header hero" data-flow>
+    <canvas class="hero-canvas" aria-hidden="true"></canvas>
+    <div class="hero-text">
+      <h1 class="post-title">
+        {% if site.title == 'blank' %}
+          {{ site.first_name }} {{ site.middle_name }}
+          <em>{{ site.last_name }}</em>
+        {% else %}
+          {{ site.title }}
+        {% endif %}
+      </h1>
+      {% if page.subtitle %}
+        <p class="desc">{{ page.subtitle }}</p>
       {% endif %}
-    </h1>
-    <p class="desc">{{ page.subtitle }}</p>
+      <p class="hero-caption">
+        fig. 0 &mdash; tracers in a synthetic turbulent flow with a Kolmogorov k<sup>&minus;5/3</sup> spectrum.
+        <span class="hero-hint">stir it with your cursor.</span>
+      </p>
+    </div>
   </header>
+  <script defer src="{{ '/assets/js/flow.js' | relative_url | bust_file_cache }}"></script>
 
   <article>
     {% if page.profile %}

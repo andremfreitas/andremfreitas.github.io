@@ -1,0 +1,328 @@
+/*******************************************************************************
+ * Site identity: typography, the flow header on the about page, and the
+ * details that set this site apart from the stock theme.
+ ******************************************************************************/
+
+$font-display: "Fraunces", Georgia, "Times New Roman", serif;
+$font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+$font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+// Typography
+
+body {
+  font-family: $font-body;
+  font-weight: 400;
+  overflow-x: clip; // the flow canvas on the about page is 100vw wide
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: $font-display;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+code,
+pre,
+kbd,
+samp {
+  font-family: $font-mono;
+}
+
+::selection {
+  background-color: var(--global-theme-color);
+  color: var(--global-bg-color);
+}
+
+article p a:not(.btn),
+.news td a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: var(--global-divider-color);
+  transition:
+    color 0.2s ease,
+    text-decoration-color 0.2s ease;
+
+  &:hover {
+    color: var(--global-hover-color);
+    text-decoration-color: currentColor;
+  }
+}
+
+// Navbar
+
+.navbar {
+  opacity: 1;
+  background-color: var(--global-bg-color);
+  background-color: color-mix(in srgb, var(--global-bg-color) 85%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.navbar.navbar-light {
+  .navbar-brand {
+    font-family: $font-display;
+    font-size: 1.3rem;
+  }
+
+  .navbar-nav .nav-item .nav-link {
+    font-family: $font-mono;
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+    text-transform: lowercase;
+  }
+
+  .navbar-nav .nav-item.active > .nav-link {
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: var(--global-hover-color);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.5em;
+  }
+}
+
+// Page titles
+
+.post-header .post-title {
+  font-family: $font-display;
+  font-weight: 400;
+  font-size: 2.6rem;
+  letter-spacing: -0.02em;
+}
+
+.post-description {
+  font-family: $font-mono;
+  color: var(--global-text-color-light);
+}
+
+// About page: flow header
+
+.about .hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: 320px;
+  margin-top: -3rem; // cancel the container's top margin so the flow meets the navbar
+  margin-bottom: 2.5rem;
+
+  // the canvas bleeds to the full window width; the text stays in the content column
+  .hero-canvas {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 100vw;
+    height: 100%;
+    margin-left: -50vw;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 88%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 88%);
+    touch-action: pan-y;
+  }
+
+  .hero-text {
+    position: relative;
+    pointer-events: none;
+  }
+
+  .post-title {
+    margin-bottom: 0.5rem;
+    font-size: clamp(2.6rem, 8vw, 4.4rem);
+    font-weight: 350;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    text-shadow:
+      0 0 14px var(--global-bg-color),
+      0 0 3px var(--global-bg-color);
+
+    em {
+      color: var(--global-theme-color);
+      font-weight: 300;
+    }
+  }
+
+  .desc {
+    margin-bottom: 0.25rem;
+  }
+
+  .hero-caption {
+    margin: 0;
+    font-family: $font-mono;
+    font-size: 0.72rem;
+    color: var(--global-text-color-light);
+
+    sup,
+    span {
+      color: inherit;
+    }
+  }
+
+  @media (max-width: 576px) {
+    height: 240px;
+  }
+
+  @media (hover: none) {
+    .hero-hint {
+      display: none;
+    }
+  }
+}
+
+.about .clearfix p {
+  line-height: 1.7;
+}
+
+.about .profile {
+  figure {
+    position: relative;
+    isolation: isolate;
+    margin: 0.4rem 0 1.5rem;
+
+    // offset outline behind the photo
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 10px -10px -10px 10px;
+      z-index: -1;
+      border: 1px solid var(--global-theme-color);
+      border-radius: 0.25rem;
+    }
+  }
+
+  img {
+    box-shadow: none !important;
+  }
+}
+
+// About page: numbered section labels ("01 news", "02 selected publications")
+
+.about article {
+  counter-reset: section;
+
+  > h2 {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin: 3rem 0 1.25rem;
+    font-family: $font-mono;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--global-text-color-light);
+    counter-increment: section;
+
+    &::before {
+      content: counter(section, decimal-leading-zero);
+      color: var(--global-hover-color);
+    }
+
+    &::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background-color: var(--global-divider-color);
+    }
+
+    a:hover {
+      color: var(--global-theme-color) !important;
+      text-decoration: none;
+    }
+  }
+}
+
+// News
+
+.news table {
+  th {
+    padding-top: 0.6rem;
+    font-family: $font-mono;
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--global-text-color-light);
+    white-space: nowrap;
+  }
+
+  td {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  tr + tr {
+    border-top: 1px dashed var(--global-divider-color);
+  }
+}
+
+// Publications
+
+.publications {
+  h2.bibliography {
+    border-top-style: dashed;
+    font-family: $font-display;
+    font-size: 2.4rem;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--global-text-color-light);
+    opacity: 0.6;
+  }
+
+  ol.bibliography li {
+    .title {
+      font-family: $font-display;
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.3;
+      margin-bottom: 0.2rem;
+    }
+
+    .periodical {
+      font-size: 0.9rem;
+      color: var(--global-text-color-light);
+    }
+
+    img.preview {
+      transition: transform 0.3s ease;
+    }
+
+    &:hover img.preview {
+      transform: translateY(-3px);
+    }
+
+    abbr.badge {
+      border-radius: 0;
+      font-family: $font-mono;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+    }
+
+    .links a.btn {
+      border-color: var(--global-divider-color);
+      border-radius: 0;
+      font-family: $font-mono;
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease;
+
+      &:hover {
+        background-color: var(--global-theme-color);
+        border-color: var(--global-theme-color);
+        color: var(--global-bg-color);
+      }
+    }
+  }
+}
+
+// Footer
+
+footer.fixed-bottom,
+footer.sticky-bottom {
+  font-family: $font-mono;
+  letter-spacing: 0.02em;
+}
