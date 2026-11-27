@@ -148,26 +148,8 @@ article p a:not(.btn),
     margin-bottom: 0.25rem;
   }
 
-  .hero-caption {
-    margin: 0;
-    font-family: $font-mono;
-    font-size: 0.72rem;
-    color: var(--global-text-color-light);
-
-    sup,
-    span {
-      color: inherit;
-    }
-  }
-
   @media (max-width: 576px) {
     height: 240px;
-  }
-
-  @media (hover: none) {
-    .hero-hint {
-      display: none;
-    }
   }
 }
 
