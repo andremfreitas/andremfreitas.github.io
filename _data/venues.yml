@@ -24,3 +24,7 @@
 "arXiv":
   url: https://arxiv.org/
   color: "#b31b1b"
+
+"CommPhys":
+  url: https://www.nature.com/commsphys/
+  color: "#3d5a80"
