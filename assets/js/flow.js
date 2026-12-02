@@ -21,6 +21,10 @@
   const STIR_RADIUS = 55; // px
   const LIFE_MIN = 2;
   const LIFE_MAX = 6; // s
+  const BAND = 5; // trail segments drawn per alpha level
+  const N_MIN = 150; // fewest tracers kept when the machine is too slow
+  const BUDGET = 12; // ms of work per frame the flow may use before it thins itself out
+  const SLOW_FRAME = 40; // ms between frames above which the browser is struggling
 
   let W = 0;
   let H = 0;
@@ -30,6 +34,7 @@
   let head = 0;
   let t = 0;
   let colors = { base: "#0f6b61", fast: "#8f4f28", alpha: 0.55 };
+  let fade = null;
   const stir = { x: 0, y: 0, vx: 0, vy: 0, lastT: 0 };
 
   const buildModes = () => {
@@ -129,30 +134,39 @@
 
   const drawGroup = (fast, color) => {
     ctx.strokeStyle = color;
-    // oldest segments first, fading in towards the head of the trail
-    for (let j = 1; j < TRAIL; j++) {
-      const s0 = (head + j) % TRAIL;
-      const s1 = (head + j + 1) % TRAIL;
-      ctx.globalAlpha = colors.alpha * Math.pow(j / TRAIL, 1.5);
+    // Oldest part of the trail first, fading in towards its head. Each band of BAND
+    // segments is one polyline per tracer, all stroked together at one alpha.
+    for (let j0 = 1; j0 < TRAIL; j0 += BAND) {
+      const j1 = Math.min(j0 + BAND, TRAIL);
+      ctx.globalAlpha = colors.alpha * Math.pow((j0 + j1) / (2 * TRAIL), 1.5);
       ctx.beginPath();
       for (let i = 0; i < n; i++) {
         if (speed[i] > FAST * U_RMS !== fast) continue;
-        const a = (i * TRAIL + s0) * 2;
-        const b = (i * TRAIL + s1) * 2;
+        let a = (i * TRAIL + ((head + j0) % TRAIL)) * 2;
         ctx.moveTo(trail[a], trail[a + 1]);
-        ctx.lineTo(trail[b], trail[b + 1]);
+        for (let j = j0 + 1; j <= j1; j++) {
+          a = (i * TRAIL + ((head + j) % TRAIL)) * 2;
+          ctx.lineTo(trail[a], trail[a + 1]);
+        }
       }
       ctx.stroke();
     }
   };
 
   const draw = () => {
+    ctx.globalCompositeOperation = "source-over";
     ctx.clearRect(0, 0, W, H);
     ctx.lineWidth = 1.1;
     ctx.lineCap = "butt"; // zero-length segments of freshly spawned tracers stay invisible
+    ctx.lineJoin = "round";
     drawGroup(false, colors.base);
     drawGroup(true, colors.fast);
+    // fade the flow out towards the bottom, where the name sits
     ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.fillStyle = fade;
+    ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = "source-over";
   };
 
   const readColors = () => {
@@ -176,6 +190,11 @@
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    fade = ctx.createLinearGradient(0, 0, 0, H);
+    fade.addColorStop(0, "rgba(0, 0, 0, 0)");
+    fade.addColorStop(0.35, "rgba(0, 0, 0, 0)");
+    fade.addColorStop(0.88, "rgba(0, 0, 0, 1)");
+    fade.addColorStop(1, "rgba(0, 0, 0, 1)");
     buildModes();
     buildParticles();
     // fill the trails before the first frame so the streaks are there right away
@@ -188,14 +207,20 @@
   let running = false;
   let last = 0;
   let acc = 0;
+  let work = 0; // time spent drawing, summed over the last few frames, ms
+  let gaps = 0; // time between frames, summed over the last few frames, ms
+  let frames = 0;
 
   const frame = (now) => {
     if (!visible || document.hidden) {
       running = false;
       return;
     }
-    acc += Math.min((now - last) / 1000, 0.1);
+    // the first timestamp can be slightly older than the one taken in start()
+    const elapsed = Math.max(now - last, 0);
+    acc += Math.min(elapsed / 1000, 0.1);
     last = now;
+    const t0 = performance.now();
     let steps = 0;
     while (acc >= DT && steps < 3) {
       step();
@@ -204,6 +229,18 @@
     }
     if (steps === 3) acc = 0;
     draw();
+    // On slow machines drop tracers until a frame fits, rather than letting the flow
+    // crawl along at a few frames per second. Some browsers rasterize the canvas off
+    // the main thread, so slow drawing can show up as long gaps between frames instead.
+    work += performance.now() - t0;
+    gaps += Math.min(elapsed, 250);
+    if (++frames === 10) {
+      const load = Math.max(work / frames / BUDGET, gaps / frames / SLOW_FRAME);
+      if (load > 1 && n > N_MIN) n = Math.max(N_MIN, Math.floor(n / Math.min(load, 2.5)));
+      work = 0;
+      gaps = 0;
+      frames = 0;
+    }
     requestAnimationFrame(frame);
   };
 
