@@ -18,12 +18,12 @@ These days I just can't do it anymore.
 
 I was curious whether this was just me getting old and grumpy, so I pulled every paper listed in physics.flu-dyn (submitted there first, or cross-listed from somewhere else) from the arXiv API, week by week, starting at the beginning of November 2023.
 
-{% include figure.liquid loading="eager" path="assets/img/blog/arxiv-flu-dyn-weekly.png" title="Weekly physics.flu-dyn submissions on arXiv" class="img-fluid rounded" %}
+{% include figure.liquid loading="eager" path="assets/img/blog/arxiv-flu-dyn-weekly.png" title="Weekly physics.flu-dyn submissions on arXiv" class="img-fluid rounded" caption="New submissions per week in physics.flu-dyn, November 2023 to November 2026. Dark: papers filed under fluid dynamics first; light: cross-listed from other categories. Line: 8-week moving average." %}
 
 A few things stand out:
 
 - In 2024 the category got roughly **53 new papers a week**. In 2025 it was about 59. So far in 2026 it's about 75.
-- The last three months have averaged **92 papers a week**, about **42% more** than the same stretch a year ago. Since September it's basically been going straight up, with a record week of 108 in November.
+- The last three months have averaged **92 papers a week**, about **42% more** than the same stretch a year ago. Since September it's basically been going straight up, with a record week of 111 in November.
 - You can see Christmas every year as a little dip. Even fluid dynamicists take holidays, apparently.
 
 Is 100 papers a week a lot? For a big field maybe not. But it's the difference between a listing you can scroll with one coffee and one that needs a whole pot.
@@ -48,4 +48,4 @@ I don't have a conclusion, really. Mostly I miss my coffee ritual. Let's see whe
 
 ---
 
-*Data and scripts: [weekly counts](/assets/data/arxiv-flu-dyn/arxiv_flu_dyn_weekly.csv), [fetch script](/assets/data/arxiv-flu-dyn/fetch.py), [plot script](/assets/data/arxiv-flu-dyn/plot.py). Counts are by first-submission date, Monday-to-Sunday weeks; the last bar is the current week and still incomplete.*
+*Data and scripts: [weekly counts](/assets/data/arxiv-flu-dyn/arxiv_flu_dyn_weekly.csv), [fetch script](/assets/data/arxiv-flu-dyn/fetch.py), [plot script](/assets/data/arxiv-flu-dyn/plot.py). Counts are by first-submission date, in Monday-to-Sunday weeks.*
