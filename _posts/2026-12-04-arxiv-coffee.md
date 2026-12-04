@@ -8,7 +8,7 @@ categories: thoughts
 related_posts: false
 ---
 
-During my PhD I had this little ritual. Coffee in hand, I'd open the [physics.flu-dyn](https://arxiv.org/list/physics.flu-dyn/new) listing on arXiv and just scroll through to see what everyone was up to. Most days I'd open one or two papers and skim them. It felt a bit like xmas (ok, a little less exciting, but you get it).
+During my PhD I had this little morning ritual. Coffee in hand, I'd open the [physics.flu-dyn](https://arxiv.org/list/physics.flu-dyn/new) listing on arXiv and just scroll through to see what everyone was up to. Most days I'd open one or two papers and skim them. It felt a bit like xmas (ok, a little less exciting, but you get it).
 
 These days I just can't do it. I got curious and pulled the weekly number of flu-dyn submissions since January 2024:
 
