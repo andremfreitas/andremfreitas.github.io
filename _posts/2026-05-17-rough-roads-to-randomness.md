@@ -2,7 +2,7 @@
 layout: post
 title: Rough roads to randomness
 date: 2026-03-25 00:00:00+0100
-description: A short essay on turbulence, anomalous dissipation, and spontaneous stochasticity.
+description: turbulence, anomalous dissipation and why rough flows might be truly random
 tags: turbulence randomness fluids
 categories: thoughts
 related_posts: false
