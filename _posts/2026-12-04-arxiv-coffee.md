@@ -2,7 +2,7 @@
 layout: post
 title: I can't read arXiv with my coffee anymore
 date: 2026-12-04 00:00:00+0100
-description: A short note on the growing volume of fluid dynamics papers on arXiv.
+description: too many papers, not enough coffee
 tags: arxiv publishing peer-review
 categories: thoughts
 related_posts: false
