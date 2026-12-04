@@ -8,17 +8,17 @@ categories: thoughts
 related_posts: false
 ---
 
-During my PhD I had a small morning routine. I'd grab a coffee, open the [physics.flu-dyn](https://arxiv.org/list/physics.flu-dyn/new) listing on arXiv and see what people were working on. Usually I'd open one or two papers and skim through them. It was a bit like Christmas morning. Less exciting, sure, but you get the idea.
+During my PhD I had this little morning ritual. Coffee in hand, I'd open the [physics.flu-dyn](https://arxiv.org/list/physics.flu-dyn/new) listing on arXiv and just scroll through to see what everyone was up to. Most days I'd open one or two papers and skim them. It felt a bit like xmas morning (ok, a little less exciting lol, but you get it).
 
-I can't really do that anymore. Out of curiosity I pulled the weekly number of flu-dyn submissions since January 2024:
+These days I just can't do it. I got curious and pulled the weekly number of flu-dyn submissions since January 2024:
 
 {% include figure.liquid loading="eager" path="assets/img/blog/arxiv-flu-dyn-weekly.png" title="Weekly physics.flu-dyn submissions on arXiv" class="img-fluid rounded" caption="New submissions per week in physics.flu-dyn. Dark: primary category; light: cross-listed. Line: 8-week moving average." %}
 
-In 2024 there were about 53 papers a week. Over the last three months it's been 92, about 42% more than a year ago, and one week in November hit 111.
+Back in 2024 it was around 53 papers a week. The last three months averaged 92, so roughly 42% more than a year ago, and one week in November hit 111.
 
-The volume alone I could live with. What bothers me more is how much of it feels like noise: the same idea applied to yet another dataset, lots of "novel frameworks", titles stuffed with buzzwords. I've reached the point where I don't even want to read the titles, which is a pity, because there's still good work in there. It's just harder to find.
+Honestly the volume I could deal with. What gets me is the noise. So many papers feel like the same idea thrown at yet another dataset, a "novel framework" here, a pile of buzzwords in the title there. At this point I don't even feel like reading the titles, which is a shame, because the good stuff is still in there somewhere. It's just way harder to find.
 
-I don't want to sound too grumpy. arXiv is still great and there are plenty of people doing careful work. I just wonder where this is going. Maybe browsing the listing is simply over and we'll rely on recommendations and people we trust. Maybe peer review, which is already stretched, will have to change a lot. Maybe this finally pushes us to care about fewer, better papers. I honestly don't know. We'll see. In the meantime, I miss my coffee routine.
+That said, I don't want to be all doom and gloom about it. arXiv is still amazing and lots of people are doing really careful work. I just keep wondering where this goes. Maybe scrolling the listing is just dead and we'll find papers through recommendations and people we trust. Maybe peer review, which is already stretched pretty thin, gets reinvented. Maybe all of this finally pushes us towards fewer but better papers. No idea, really. But let's see where this goes. Strange but exciting times!
 
 ---
 
