@@ -14,7 +14,7 @@ papers_csv, outdir, today = sys.argv[1], sys.argv[2], pd.Timestamp(sys.argv[3])
 df = pd.read_csv(papers_csv, parse_dates=["week_start"], dtype={"id": str}).drop_duplicates("id")
 df["primary_fd"] = df["primary"] == "physics.flu-dyn"
 weekly = df.groupby("week_start")["primary_fd"].agg(primary="sum", total="count")
-weekly = weekly[weekly.index + pd.Timedelta(days=7) <= today]  # drop the unfinished week
+weekly = weekly[(weekly.index >= "2024-01-01") & (weekly.index + pd.Timedelta(days=7) <= today)]  # Jan 2024 on, complete weeks only
 weekly["cross"] = weekly.total - weekly.primary
 weekly.to_csv(f"{outdir}/arxiv_flu_dyn_weekly.csv")
 
