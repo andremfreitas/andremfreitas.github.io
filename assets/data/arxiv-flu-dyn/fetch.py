@@ -5,7 +5,7 @@ import xml.etree.ElementTree as ET
 OUT = sys.argv[1]
 NS = {"a": "http://www.w3.org/2005/Atom", "x": "http://arxiv.org/schemas/atom",
       "o": "http://a9.com/-/spec/opensearch/1.1/"}
-START = dt.date(2023, 10, 30)  # Monday of the ISO week containing 1 Nov 2023
+START = dt.date(2024, 1, 1)  # first Monday of 2024
 TODAY = dt.date.today()
 
 

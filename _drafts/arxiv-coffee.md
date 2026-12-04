@@ -10,7 +10,7 @@ related_posts: false
 
 Throughout my PhD I had a little ritual: make a coffee, open the [physics.flu-dyn](https://arxiv.org/list/physics.flu-dyn/new) listing on arXiv and see what the community was up to. I'd open one or two papers and skim them. It felt a bit like Christmas morning (a *lot* less exciting, but you get the idea).
 
-These days I just can't do it anymore. So I pulled the weekly number of flu-dyn submissions from the arXiv API since November 2023:
+These days I just can't do it anymore. So I pulled the weekly number of flu-dyn submissions from the arXiv API since January 2024:
 
 {% include figure.liquid loading="eager" path="assets/img/blog/arxiv-flu-dyn-weekly.png" title="Weekly physics.flu-dyn submissions on arXiv" class="img-fluid rounded" caption="New submissions per week in physics.flu-dyn. Dark: primary category; light: cross-listed. Line: 8-week moving average." %}
 
