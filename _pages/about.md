@@ -19,7 +19,7 @@ selected_papers: True # includes a list of papers marked as "selected={true}"
 social: true # includes social icons at the bottom of the page
 ---
 
-I'm a PhD student in physics and computer science at University of Rome "Tor Vergata" and Institut Polytechnique de Paris.
+I'm an incoming postdoc at the James Franck Institute, University of Chicago, starting in January 2027. Before that, I did my PhD in physics and computer science at University of Rome "Tor Vergata" and Institut Polytechnique de Paris.
 
 I like to tackle scientific problems from a few angles at once, mixing theory, numerical simulations and machine learning. The interesting stuff usually happens where they meet!
 
