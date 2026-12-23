@@ -87,7 +87,7 @@
   };
 
   const buildParticles = () => {
-    n = Math.max(300, Math.min(1400, Math.round((W * H) / 350)));
+    n = Math.max(N_MIN, Math.min(500, Math.round((W * H) / 1200)));
     px = new Float32Array(n);
     py = new Float32Array(n);
     life = new Float32Array(n);
