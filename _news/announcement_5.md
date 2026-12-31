@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-I'm a doctor now (or so they say)! Next stop: the windy city.
+I'm a doctor now (or so they say)! Next stop: Chicago.
